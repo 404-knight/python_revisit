@@ -1,0 +1,12 @@
+def timer(func):
+    """A decorator that printd how long a function took to run."""
+    def wrapper(*args, **kwargs):
+        t_start = time.time()
+
+        result = func(*args, **kwargs)
+
+        t_total = time.time() - t_start
+        print('{} took {}s'.format(func.__name__, t_total))
+
+        return result
+    return wrapper
